@@ -1,0 +1,185 @@
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --ink: #1c2330;
+  --muted: #5d6675;
+  --line: #dde1e7;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --core: #f0c987;
+  --cover: #d9dde3;
+  --steel: #2b2f36;
+  --warn-bg: #fff4e5;
+  --warn-ink: #8a4b00;
+  --radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+.top { background: #16202e; color: #fff; padding: 16px 0 14px; }
+.top h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: .2px; }
+.top .sub { margin: 2px 0 0; color: #b7c2d3; font-size: 13px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.helpbtn { background: transparent; color: #fff; border-color: #4a5a72; white-space: nowrap; }
+.helpbtn:hover { background: #24324a; }
+
+/* Yardım penceresi */
+.help { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.help::backdrop { background: rgba(15,22,33,.45); }
+.helphead { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; }
+.helphead h2 { margin: 0; }
+.helphead button { font-size: 20px; line-height: 1; padding: 2px 10px; }
+.helpbody { padding: 6px 18px 18px; font-size: 13.5px; line-height: 1.5; }
+.helpbody h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 16px 0 6px; }
+.helpbody ul { padding-left: 18px; margin: 0; }
+.helpbody li { margin: 3px 0; }
+.hint:empty { display: none; }
+
+.layout { display: grid; grid-template-columns: 430px 1fr; gap: 18px; padding-top: 18px; padding-bottom: 18px; align-items: start; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.inputs section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.inputs section:last-of-type { border-bottom: 0; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 0 0 10px; font-weight: 650; }
+
+.grid { display: grid; gap: 8px 10px; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+label { display: flex; flex-direction: column; justify-content: flex-end; font-size: 13px; font-weight: 550; gap: 3px; }   /* etiket iki satıra kaysa da kutular aynı hizada */
+label small, th small { font-weight: 400; color: var(--muted); }
+input[type=number] {
+  font: inherit; font-variant-numeric: tabular-nums; width: 100%;
+  padding: 5px 7px; border: 1px solid #c8ced7; border-radius: 5px; background: #fff; color: var(--ink);
+}
+input[type=number]:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+input.bad { border-color: #c0392b; background: #fff5f4; }
+
+table { border-collapse: collapse; width: 100%; }
+.bars th, .bars td { padding: 3px 4px; text-align: left; }
+.bars th { font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+.bars td:first-child { color: var(--muted); width: 28px; }
+.bars input { padding: 3px 6px; }
+.bars .num, .num { text-align: right; font-variant-numeric: tabular-nums; }
+.bars tfoot td { border-top: 1px solid var(--line); padding-top: 5px; font-weight: 600; }
+.r { text-align: right; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 4px; }
+button {
+  font: inherit; font-weight: 550; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid #c3c9d2; background: #fff; color: var(--ink);
+}
+button:hover { background: #f1f3f6; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:hover { filter: brightness(1.08); }
+.chk { flex-direction: row; align-items: center; gap: 6px; font-weight: 400; color: var(--muted); }
+
+
+.results { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(260px, 1fr) 1.2fr; gap: 18px; }
+@media (max-width: 1200px) { .two { grid-template-columns: 1fr; } }
+.phead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.phead h2 { margin: 0; }
+.btns { display: flex; gap: 8px; }
+
+/* Hızlı yerleşim */
+.quick { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.quick > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 0; }
+.quick > summary::-webkit-details-marker { display: none; }
+.quick > summary::before { content: "▸"; color: var(--muted); font-size: 12px; transition: transform .15s; display: inline-block; }
+.quick[open] > summary::before { transform: rotate(90deg); }
+.quick > summary h2 { margin: 0; }
+.quick[open] > summary { margin-bottom: 10px; }
+.quick[open] > summary .foldhint { display: inline; }
+.qbtn { display: flex; align-items: flex-end; }
+.qbtn button { width: 100%; }
+#quickInfo.ok { color: var(--ink); }
+#quickInfo.err { color: var(--warn-ink); }
+
+/* Tıklayınca açılan bölümler (ara değerler, sonuç tablosu) */
+.two > .fold { align-self: start; }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; user-select: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "▸"; color: var(--muted); font-size: 12px; transition: transform .15s; display: inline-block; }
+.fold[open] > summary::before { transform: rotate(90deg); }
+.fold > summary h2 { margin: 0; }
+.fold > summary:hover h2, .fold > summary:hover .foldhint { color: var(--ink); }
+.foldhint { font-size: 12px; color: var(--muted); }
+.fold[open] .foldhint { display: none; }
+.foldcount { font-size: 12px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+.fold[open] > summary { margin-bottom: 10px; }
+.foldbtns { margin-bottom: 8px; }
+
+.msg { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #f3cf9a; border-radius: var(--radius); padding: 10px 14px; font-weight: 550; }
+
+.kpis { display: flex; gap: 18px; flex-wrap: wrap; }
+.kpi { display: flex; flex-direction: column; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.kpi b { font-size: 17px; font-variant-numeric: tabular-nums; font-weight: 650; }
+
+.chart { width: 100%; height: 420px; position: relative; }
+.chart svg { width: 100%; height: 100%; display: block; }
+.chart .axis line, .chart .axis path { stroke: #9aa3b0; }
+.chart .grid line { stroke: #eceef2; }
+.chart text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .ttl { fill: var(--ink); font-weight: 600; font-size: 12.5px; }
+.chart .curve { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; }
+.chart .peak { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.chart .cross { stroke: #9aa3b0; stroke-dasharray: 3 3; }
+.chart .dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.tip {
+  position: absolute; pointer-events: none; background: #16202e; color: #fff; font-size: 12px;
+  padding: 6px 9px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  transform: translate(12px, -50%);
+}
+.tip.left { transform: translate(calc(-100% - 12px), -50%); }
+
+.secfig svg { width: 100%; max-height: 330px; display: block; }
+.secfig text { font-size: 11px; fill: var(--muted); }
+.secfig text.legs { fill: #6b4e16; }
+
+.params td { padding: 3px 6px; border-bottom: 1px solid #f0f1f4; }
+.params td:first-child { color: var(--muted); white-space: nowrap; }
+.params td.num { font-weight: 600; }
+.params td.u { color: var(--muted); font-size: 12px; }
+.params tr.sep td { border-bottom: 1px solid var(--line); padding-top: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); font-weight: 650; }
+
+.tablewrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.out th, .out td { padding: 4px 10px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.out th { position: sticky; top: 0; background: #f3f5f8; font-weight: 600; border-bottom: 1px solid var(--line); }
+.out tbody tr:nth-child(even) td { background: #fafbfc; }
+.out tbody tr.max td { background: #e8f0fc; font-weight: 650; }
+.out td:first-child, .out th:first-child { color: var(--muted); text-align: right; }
+
+.foot { color: var(--muted); font-size: 12px; padding-bottom: 28px; }
+.foot p { margin: 0 0 6px; }
+.foot a { color: inherit; }
+
+/* Excel ve donatı sırası araçları */
+.bartools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.bartools button { padding: 4px 12px; font-size: 13px; }
+#xlInfo:empty { display: none; }
+#xlInfo.ok { color: #1d6b38; }
+#xlInfo.err { color: #b0281a; }
+.bars tr.off { display: none; }
+.bars button.del {
+  padding: 0 7px; line-height: 22px; font-size: 16px; color: var(--muted);
+  border-color: transparent; background: transparent;
+}
+.bars button.del:hover { color: #b0281a; background: #fbeceb; }
+button:disabled { opacity: .45; cursor: default; }
+input:disabled { background: #f1f3f6; color: var(--muted); cursor: not-allowed; }
+label:has(input:disabled) .cap { color: var(--muted); }
+
+/* Seçim kutusu, Mander alanları, GÖ işaretleri */
+select { font: inherit; padding: 5px 7px; border: 1px solid #c8ced7; border-radius: 5px; background: #fff; color: var(--ink); }
+.g2 { grid-column: span 2; }
+.g4span { grid-column: 1 / -1; }
+.out tbody tr.go td { background: #fdecea; font-weight: 650; }
+.chart .gomark { fill: #c0392b; stroke: #fff; stroke-width: 2; }
+.chart .golbl { fill: #c0392b; font-weight: 600; }
