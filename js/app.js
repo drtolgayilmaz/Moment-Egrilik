@@ -1,6 +1,6 @@
 /*
  * Moment - Eğrilik İlişkisi — arayüz: girdiler, grafik, kesit çizimi, tablo
- * Telif hakkı (c) 2026 Tolga Yilmaz. Tüm hakları saklıdır. Kullanım koşulları: LICENSE
+ * Telif hakkı (c) 2026 Tolga Yılmaz. Tüm hakları saklıdır. Kullanım koşulları: LICENSE
  * https://drtolgayilmaz.github.io/Moment-Egrilik/
  */
 (function () {
