@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moment–Eğrilik İlişkisi · Mander (TBDY 2018)</title>
+  <meta name="description" content="Betonarme dikdörtgen kesitler için moment–eğrilik analizi. Beton: Mander modeli (TBDY 2018 Ek 5A), donatı çeliği: TBDY Denk. (5A.7).">
+  <meta name="author" content="Tolga Yilmaz">
+  <link rel="canonical" href="https://drtolgayilmaz.github.io/Moment-Egrilik/">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topbar">
+      <div>
+        <h1>Moment–Eğrilik Programı</h1>
+        <p class="sub">Dikdörtgen betonarme kesit · Beton: Mander (TBDY 2018 Ek 5A) · Donatı çeliği: TBDY Denk. (5A.7)</p>
+        <p class="sub">Hazırlayan: <b>Tolga Yilmaz</b></p>
+      </div>
+      <button type="button" id="btnHelp" class="helpbtn">? Yardım</button>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <!-- ================= GİRDİLER ================= -->
+    <form id="inputs" class="panel inputs" autocomplete="off" onsubmit="return false">
+      <section>
+        <h2>Beton kesit</h2>
+        <div class="grid g4">
+          <label><span class="cap">b <small>(mm)</small></span><input name="b" type="number" step="any"></label>
+          <label><span class="cap">h <small>(mm)</small></span><input name="h" type="number" step="any"></label>
+          <label><span class="cap">d <small>(mm)</small></span><input name="d" type="number" step="any"></label>
+          <label><span class="cap">C<sub>c</sub> <small>(mm)</small></span><input name="Cc" type="number" step="any"></label>
+        </div>
+      </section>
+
+      <details class="quick" id="foldQuick" open>
+        <summary><h2>Hızlı yerleşim</h2></summary>
+        <div class="grid g4">
+          <label><span class="cap">φ<sub>l</sub> üst <small>(mm)</small></span><input id="qDiaT" type="number" step="any" value="18"></label>
+          <label><span class="cap">Adet üst</span><input id="qNT" type="number" step="1" min="2" value="3"></label>
+          <label><span class="cap">φ<sub>l</sub> alt <small>(mm)</small></span><input id="qDiaB" type="number" step="any" value="16"></label>
+          <label><span class="cap">Adet alt</span><input id="qNB" type="number" step="1" min="2" value="4"></label>
+          <label><span class="cap">φ<sub>l</sub> yan <small>(mm)</small></span><input id="qDia2" type="number" step="any" value="16"></label>
+          <label><span class="cap">Adet / h yüzü</span><input id="qNh" type="number" step="1" min="2" max="10" value="2"></label>
+          <label class="g2"><span class="cap">Etriye düzeni</span>
+            <select id="qTie">
+              <option value="all">Her ara çubuğa çiroz</option>
+              <option value="hoop" selected>Yalnız dış etriye</option>
+              <option value="keep">Kol sayılarına dokunma</option>
+            </select></label>
+          <div class="g4span qbtn"><button type="button" id="btnQuick" class="primary">Yerleştir</button></div>
+        </div>
+        <p class="hint" id="quickInfo"></p>
+      </details>
+
+      <section>
+        <h2>Eksenel yük</h2>
+        <div class="grid g4">
+          <label><span class="cap">N <small>(kN, basınç +)</small></span><input name="N" type="number" step="any"></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Malzeme özellikleri</h2>
+        <div class="grid g3">
+          <label><span class="cap">f<sub>ck</sub> <small>(MPa)</small></span><input name="fck" type="number" step="any"></label>
+          <label><span class="cap">γ<sub>mc</sub></span><input name="gmc" type="number" step="any" min="1"></label>
+          <label><span class="cap">Donatı çeliği</span>
+            <select id="steelClass">
+              <option value="B420C">B420C</option>
+              <option value="B500C">B500C</option>
+              <option value="S420">S420</option>
+              <option value="S220">S220</option>
+              <option value="custom">Özel</option>
+            </select></label>
+          <label><span class="cap">f<sub>yk</sub> <small>(MPa)</small></span><input name="fyk" type="number" step="any"></label>
+          <label><span class="cap">f<sub>su</sub> <small>(MPa)</small></span><input name="fu" type="number" step="any"></label>
+          <label><span class="cap">γ<sub>ms</sub></span><input name="gms" type="number" step="any" min="1"></label>
+          <label><span class="cap">E<sub>s</sub> <small>(MPa)</small></span><input name="Es" type="number" step="any"></label>
+          <label><span class="cap">ε<sub>sh</sub></span><input name="esh" type="number" step="any"></label>
+          <label><span class="cap">ε<sub>su</sub></span><input name="esu" type="number" step="any"></label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Boyuna donatı düzenlemesi</h2>
+        <table class="bars">
+          <thead>
+            <tr><th>No.</th><th>φ<sub>l</sub> <small>(mm)</small></th><th>Adet</th><th>Alan <small>(mm²)</small></th><th>Merkeze uzaklık <small>(mm)</small></th><th></th></tr>
+          </thead>
+          <tbody id="barRows"></tbody>
+          <tfoot>
+            <tr><td colspan="3" class="r">Toplam A<sub>s</sub></td><td id="AsTot" class="num">–</td><td colspan="2"></td></tr>
+          </tfoot>
+        </table>
+        <div class="bartools">
+          <button type="button" id="btnAddBar">+ Sıra ekle</button>
+          <button type="button" id="btnXlIn">Excel'den oku</button>
+          <button type="button" id="btnXlTpl">Excel şablonu</button>
+          <input type="file" id="xlFile" accept=".xls,.xlsx,.xlsm,.csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        </div>
+        <p class="hint" id="xlInfo"></p>
+      </section>
+
+      <section>
+        <h2>Etriye bilgileri</h2>
+        <div class="grid g4">
+          <label><span class="cap">f<sub>yw</sub> <small>(MPa)</small></span><input name="fyw" type="number" step="any"></label>
+          <label><span class="cap">φ<sub>e</sub> <small>(mm)</small></span><input name="phiw" type="number" step="any"></label>
+          <label><span class="cap">s <small>(mm)</small></span><input name="s" type="number" step="any"></label>
+          <label><span class="cap">b<sub>k</sub> <small>(mm)</small></span><input name="bk" type="number" step="any"></label>
+          <label><span class="cap">h<sub>k</sub> <small>(mm)</small></span><input name="hk" type="number" step="any"></label>
+          <label><span class="cap">Kol, b yönü</span><input name="nLegB" type="number" step="any"></label>
+          <label><span class="cap">Kol, h yönü</span><input name="nLegH" type="number" step="any"></label>
+          <label class="g2"><span class="cap">Σa<sub>i</sub>² <small>(mm²)</small></span><input name="sumAi2" type="number" step="any" placeholder="otomatik"></label>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="button" id="btnRun" class="primary">Hesapla</button>
+        <button type="button" id="btnReset">Örnek değerler</button>
+        <label class="chk"><input type="checkbox" id="auto" checked> Değişiklikte otomatik hesapla</label>
+      </div>
+
+    </form>
+
+    <!-- ================= SONUÇLAR ================= -->
+    <div class="results">
+      <div id="msg" class="msg" hidden></div>
+
+      <section class="panel">
+        <div class="phead">
+          <h2>Moment – Eğrilik</h2>
+          <div class="kpis" id="kpis"></div>
+        </div>
+        <div id="chart" class="chart" aria-label="Moment–eğrilik grafiği"></div>
+      </section>
+
+      <div class="two">
+        <section class="panel">
+          <h2>Kesit</h2>
+          <div id="sectionSvg" class="secfig"></div>
+        </section>
+        <details class="panel fold" id="foldParams">
+          <summary><h2>Ara değerler</h2><span class="foldhint">göster</span></summary>
+          <table class="params" id="params"></table>
+        </details>
+      </div>
+
+      <details class="panel fold" id="foldTable">
+        <summary><h2>Sonuç tablosu</h2><span class="foldhint">göster</span><span class="foldcount" id="rowCount"></span></summary>
+        <div class="btns foldbtns">
+          <button type="button" id="btnCsv">CSV indir</button>
+          <button type="button" id="btnCopy">Kopyala</button>
+        </div>
+        <div class="tablewrap">
+          <table class="out" id="outTable">
+            <thead><tr><th>#</th><th>ε<sub>c</sub> <small>(üst lif)</small></th><th>ε<sub>c</sub> <small>(çekirdek)</small></th><th>ε<sub>s</sub> <small>(en çok çekme)</small></th><th>c <small>(cm)</small></th><th>N <small>(t)</small></th><th>k <small>(rad/m)</small></th><th>M <small>(t·m)</small></th><th>M <small>(kN·m)</small></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <dialog id="help" class="help">
+    <div class="helphead"><h2>Yardım</h2><button type="button" id="btnHelpClose" aria-label="Kapat">×</button></div>
+    <div class="helpbody">
+      <h3>Malzeme modelleri</h3>
+      <ul>
+        <li><b>Beton, basınç</b> (sargılı ve sargısız): Mander modeli, TBDY 2018 Ek 5A. f<sub>co</sub> = f<sub>ck</sub>/γ<sub>mc</sub>, E<sub>c</sub> = 5000√f<sub>co</sub> (MPa). Sargısız beton 0,0035'ten sonra doğrusal azalarak 0,005'te sıfır olur.</li>
+        <li><b>Beton, çekme:</b> f<sub>cr</sub> = 1,1√f<sub>c</sub> (kgf/cm²), ε<sub>cr</sub> = 2f<sub>cr</sub>/E<sub>c</sub> ≈ 0,000139 (başlangıç eğimi E<sub>c</sub>). Gerilme ε<sub>cr</sub>'ye kadar paraboldür, sonra doğrusal azalır: 2ε<sub>cr</sub>'de f<sub>cr</sub>/2, 3ε<sub>cr</sub>'de sıfır.</li>
+        <li><b>Donatı çeliği:</b> TBDY 2018 Denk. (5A.7); ε<sub>sh</sub>–ε<sub>su</sub> arasında f<sub>su</sub>'ya parabolik pekleşme, ε<sub>su</sub> sonrası kopma.</li>
+        <li>Sargılı çekirdek b<sub>k</sub> × h<sub>k</sub> bölgesidir (TBDY 5A.4'teki b<sub>o</sub> × h<sub>o</sub>, etriye eksenleri arası); dışı sargısız kabuktur.</li>
+        <li>Beton net alanla alınır: donatının yerindeki beton düşülür.</li>
+        <li>N ≠ 0 iken tarama eğrilik sıfırdan, N'nin verdiği birim kısalmadan (ε<sub>0</sub>) başlar. Eksenel çekmede sonuna kadar eğrilik artırılır; tarafsız eksen kesitin üstünde kalabilir (c negatif).</li>
+        <li>Basınçta ve N = 0'da tarama kesitin en dış basınç lifindeki birim kısalmayla yapılır; kabuk dökülünce (üst lif ≥ 0,005) çekirdeğin en dış lifine geçilir. Böylece tarafsız eksenin kabukta kaldığı durumlar da taranır. Adım (ε<sub>c</sub><sup>(GÖ)</sup> − 1,25ε<sub>0</sub>)/200'dür.</li>
+        <li>Moment kesitin geometrik merkezine göredir. Donatısı simetrik olmayan kesitte, eksenel yük altında eğrilik sıfırken de moment vardır; yüksek N'de eğri negatif momentle başlayabilir.</li>
+        <li>N, kabuk döküldükten sonra sargılı çekirdek ve donatının taşıyabileceğinden büyükse eğri ε<sub>c</sub><sup>(GÖ)</sup>'den önce, moment sıfıra inince biter. N merkezî kapasiteyi aşıyorsa eğri hesaplanmaz. Az donatılı kesitte çekme, donatının A<sub>s</sub>f<sub>su</sub> kuvvetinden büyükse eğri çatlamada biter.</li>
+        <li>Tarama, çekirdek betonun en dış lifi (etriye ekseni) ε<sub>c</sub><sup>(GÖ)</sup> = 0,0035 + 0,04√ω<sub>we</sub> ≤ 0,018 değerine ulaşınca ya da en çok çekilen donatı kopunca (ε<sub>s</sub> = ε<sub>su</sub>) biter; hangisi önce gelirse. φ<sub>u</sub> (GÖ): bu sınıra ya da en çok çekilen donatıda ε<sub>s</sub> = 0,4ε<sub>su</sub> sınırına önce ulaşılan nokta.</li>
+        <li>φ<sub>u</sub> yalnızca birim şekildeğiştirme sınırlarına bakar. Yüksek N'de moment φ<sub>u</sub>'dan önce 0,85M<sub>maks</sub>'ın altına inebilir; program bunu ve N &gt; 0,40A<sub>c</sub>f<sub>ck</sub> durumunu (kolonlar, TBDY 7.3.1.2) uyarı olarak yazar.</li>
+        <li>TBDY performans değerlendirmesi için beklenen dayanımları (f<sub>ce</sub>, f<sub>ye</sub>, f<sub>ywe</sub>) γ = 1 ile girin.</li>
+        <li>"Donatı çeliği" seçimi (B420C, B500C, S420, S220) f<sub>yk</sub>, f<sub>su</sub>, E<sub>s</sub> = 200 000 MPa, ε<sub>sh</sub>, ε<sub>su</sub> ve etriye f<sub>yw</sub> alanlarını Tablo 5A.1'e göre doldurur; f<sub>su</sub> = 1,15f<sub>yk</sub> (S220: 1,20f<sub>yk</sub>). Alanlar elle değiştirilirse seçim "Özel" olur.</li>
+        <li>TBDY Tablo 5A.1 — S420, B420C: ε<sub>sh</sub> = 0,008, ε<sub>su</sub> = 0,08 · B500C: 0,008, 0,08 · S220: 0,011, 0,12 · f<sub>su</sub>/f<sub>sy</sub> = 1,15–1,35 (S220: 1,20).</li>
+      </ul>
+      <h3>Hızlı yerleşim</h3>
+      <ul>
+        <li>b, h, C<sub>c</sub> ve φ<sub>e</sub> (etriye) kesit ve etriye alanlarından alınır. Adetler köşe çubukları dahildir. Üst ve alt sıranın çapı ve adedi ayrı girilir (kirişte basınç ve çekme donatısı); φ<sub>l</sub> yan: yan yüzlerdeki ara çubuklar.</li>
+        <li>d = h − C<sub>c</sub> − φ<sub>e</sub> − φ<sub>alt</sub>/2 · b<sub>k</sub> = b − 2C<sub>c</sub> − φ<sub>e</sub> · h<sub>k</sub> = h − 2C<sub>c</sub> − φ<sub>e</sub>. Üst sıra merkezden +(h/2 − C<sub>c</sub> − φ<sub>e</sub> − φ<sub>üst</sub>/2), alt sıra −(h/2 − C<sub>c</sub> − φ<sub>e</sub> − φ<sub>alt</sub>/2); ara sıralar eşit aralıklı, yan yüzlerde 2'şer çubuk.</li>
+        <li>Etriye düzeni: "Her ara çubuğa çiroz" → b yönündeki kol = h yüzündeki adet, h yönündeki kol = min(üst adet, alt adet) (çiroz üst ve alt çubuğu birlikte bağlar), Σa<sub>i</sub>² otomatik. "Yalnız dış etriye" → 2 ve 2, Σa<sub>i</sub>² köşe çubukları arasından. "Kol sayılarına dokunma" → değişmez.</li>
+        <li>"Yerleştir" yalnızca basıldığında uygular; doldurulan her alan sonra elle düzeltilebilir.</li>
+      </ul>
+      <h3>Boyuna donatı</h3>
+      <ul>
+        <li>Merkeze uzaklık kesit ağırlık merkezinden ölçülür, basınç (üst) tarafı +. En fazla 10 sıra. Uzaklık boş bırakılamaz; ortadaki sıra için 0 yazın.</li>
+        <li>Aynı hizadaki farklı çaplar ayrı satırlara yazılabilir (ör. köşede 2φ20, ortada 2φ16). Uzaklık farkı çaptan küçük olan sıralar tek tabaka sayılır; çizimde büyük çaplar köşeye konur.</li>
+        <li>Excel'den kopyalanan hücreler doğrudan tabloya yapıştırılabilir: 3 sütun φ, Adet, Uzaklık · 4 sütun φ, Adet, Alan, Uzaklık · 5 sütun No, φ, Adet, Alan, Uzaklık.</li>
+        <li>"Excel'den oku" yalnızca donatı tablosunu okur (başlıklar: φ/Çap, Adet, Merkeze uzaklık). "Excel şablonu" okunabilir bir boş tablo indirir.</li>
+      </ul>
+      <h3>Etriye</h3>
+      <ul>
+        <li>b<sub>k</sub>, h<sub>k</sub> = b<sub>o</sub>, h<sub>o</sub>: etriye eksenleri arası.</li>
+        <li>Kol sayısı: ilgili doğrultuya paralel etriye/çiroz kolları; eğik kollar cos α ile sayılır (45° → 0,707).</li>
+        <li>Σa<sub>i</sub>² boş bırakılırsa donatı düzeninden hesaplanır (tüm çevre çubukları mesnetli kabul edilir).</li>
+        <li>Kesit çizimi kol sayılarından çizilir: 2'den fazla tam sayı kol → ara çubuklardan geçen düz çirozlar; 2 + 4·0,707 = 4,83 → 45° iç etriye. Kesirli diğer değerler çizilmez, yalnızca altta yazılır.</li>
+      </ul>
+      <h3>Yerleşim uyarısı</h3>
+      <ul>
+        <li>Hesabı durduran girdiler: b, h, s, b<sub>k</sub>, h<sub>k</sub> ≤ 0; eksi C<sub>c</sub>, φ<sub>e</sub>, çap ya da adet; b<sub>k</sub> &gt; b, h<sub>k</sub> &gt; h; kesitin dışında çubuk; uzaklığı boş sıra; donatısız kesit; s ≥ 2b<sub>k</sub> ya da 2h<sub>k</sub>.</li>
+        <li>Elle girilen değerler hızlı yerleşimle aynı bağıntılarla denetlenir: b<sub>k</sub>, h<sub>k</sub> = b, h − 2C<sub>c</sub> − φ<sub>e</sub>; d = h/2 − (en alt sıranın uzaklığı); çubuk etriyenin içinde kalmalı. Fark 1 mm'yi aşarsa uyarı çıkar, hesap durmaz.</li>
+        <li>Hesapta d kullanılmaz; donatı konumları kullanılır. b<sub>k</sub>, h<sub>k</sub> ise sargı (ρ, k<sub>e</sub>) ve çekirdek alanını doğrudan etkiler.</li>
+        <li>"Örnek değerler": 30×50 kiriş, C30 (γ<sub>mc</sub> = 1,5), B420C (γ<sub>ms</sub> = 1,15, f<sub>su</sub> = 1,15f<sub>yk</sub>), alt 4φ16, üst 3φ18, φ8/100 yalnız dış etriye, C<sub>c</sub> = 20 mm. d, b<sub>k</sub>, h<sub>k</sub>, sıralar ve Σa<sub>i</sub>² yukarıdaki bağıntılarla türetilmiştir.</li>
+      </ul>
+      <h3>Notasyon</h3>
+      <ul>
+          <li><b>b</b>: Beton kesitin genişliği</li>
+          <li><b>h</b>: Beton kesitin eğilme yönündeki boyutu (yüksekliği)</li>
+          <li><b>d</b>: Etkili yükseklik</li>
+          <li><b>C<sub>c</sub></b>: Net beton örtüsü</li>
+          <li><b>f<sub>ck</sub></b>: Beton basınç dayanımı</li>
+          <li><b>f<sub>yk</sub></b>: Boyuna donatı çeliğinin akma dayanımı</li>
+          <li><b>f<sub>su</sub></b>: Boyuna donatı çeliğinin kopma (en büyük) dayanımı</li>
+          <li><b>E<sub>s</sub></b>: Donatı çeliğinin elastisite modülü</li>
+          <li><b>ε<sub>sh</sub></b>: Boyuna donatıda pekleşmenin başladığı birim uzama</li>
+          <li><b>ε<sub>su</sub></b>: Boyuna donatı kopma birim uzaması</li>
+          <li><b>f<sub>yw</sub></b>: Etriye çeliğinin karakteristik akma dayanımı</li>
+          <li><b>φ<sub>l</sub></b>: Boyuna donatı çapı · <b>φ<sub>e</sub></b>: Etriye çapı · <b>s</b>: Etriye aralığı</li>
+          <li><b>b<sub>k</sub>, h<sub>k</sub></b>: Dış etriye bacakları arasında merkezden merkeze uzaklık (b<sub>o</sub>, h<sub>o</sub>)</li>
+          <li><b>Kol sayısı, b yönü / h yönü</b>: b (ya da h) doğrultusuna paralel etriye ve çiroz kolu sayısı (ρ<sub>x</sub>, ρ<sub>y</sub> için); ρ = n·A<sub>b</sub>/(b<sub>k</sub>·s), b<sub>k</sub> dik doğrultudaki çekirdek boyutu</li>
+          <li><b>Σa<sub>i</sub>²</b>: Etriye kolu veya çirozla mesnetlenen boyuna donatılar arasındaki uzaklıkların kareleri toplamı (TBDY 5A.4, 5.4d)</li>
+        </ul>
+    </div>
+  </dialog>
+
+  <footer class="wrap foot">
+    <p><b>© 2026 Tolga Yilmaz. Tüm hakları saklıdır.</b> · <a href="https://drtolgayilmaz.github.io/Moment-Egrilik/">drtolgayilmaz.github.io/Moment-Egrilik</a></p>
+    <p>Program öğretim amaçlıdır; sonuçlar bir inşaat mühendisi tarafından kontrol edilmeden tasarımda kullanılmamalıdır.</p>
+    <p>
+    Basınçta beton: Mander modeli, TBDY 2018 Ek 5A. Donatı çeliği: TBDY 2018 Denk. (5A.7). Kesit modeli, çekmede beton bağıntısı ve tarama adımları
+    Uğur Ersoy &amp; Güney Özcebe'nin “Moment–Eğrilik İlişkisi, Sargı Etkisi” (2001) Excel programından alınmıştır. Hesaplar tarayıcınızda yapılır.</p>
+  </footer>
+
+  <script src="js/model.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
