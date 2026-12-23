@@ -3,7 +3,7 @@
 Dikdörtgen betonarme kesitlerin **moment–eğrilik ilişkisini** tarayıcıda hesaplayan web uygulaması. Sargılı ve
 sargısız beton için Mander modeli (TBDY 2018 Ek 5A), donatı çeliği için TBDY 2018 Denk. (5A.7) kullanılır.
 
-**Hazırlayan:** Tolga Yilmaz
+**Hazırlayan:** Tolga Yılmaz
 
 > **Önemli:** Program öğretim amaçlıdır. Sonuçlar bir inşaat mühendisi tarafından kontrol edilmeden
 > tasarımda kullanılmamalıdır.
@@ -59,7 +59,7 @@ Etkisi* (2001) Excel programından alınmıştır.
 
 ## Lisans
 
-© 2026 Tolga Yilmaz. **Tüm hakları saklıdır.** Kod yalnızca incelenmek üzere yayımlanmıştır; yazılı izin olmadan
+© 2026 Tolga Yılmaz. **Tüm hakları saklıdır.** Kod yalnızca incelenmek üzere yayımlanmıştır; yazılı izin olmadan
 kopyalanamaz, değiştirilemez, dağıtılamaz ve kullanılamaz. Web uygulaması yalnızca yukarıdaki adresten
 kullanılabilir. Koşullar için [LICENSE](LICENSE) dosyasına bakın.
 
